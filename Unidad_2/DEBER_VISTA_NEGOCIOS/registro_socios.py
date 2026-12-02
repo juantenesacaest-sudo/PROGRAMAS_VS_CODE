@@ -23,6 +23,8 @@ txt_nombre=QLineEdit()
 txt_nombre.setPlaceholderText("Ingrese su nombre")
 txt_direccion=QTextEdit()
 txt_direccion.setPlaceholderText("Ingrese su dirección")
+txt_celular=QLineEdit()
+txt_celular.setPlaceholderText("Ingrese su teléfono")
 combo_tipo_socio=QComboBox()
 combo_tipo_socio.addItems(["Seleccione una opción", "Ahorros", "Corriente"])
 rb_masculino=QRadioButton("Masculino")
@@ -47,15 +49,25 @@ def validar_textos(texto, campo):
         return False
     return True
 
+def validar_celular(celular):
+    if len(celular) != 10 or not celular.isdigit():
+        QMessageBox.warning(ventana, "Celular inválido", "El celular debe tener exactamente 10 dígitos")
+        return False
+    return True
 
 def guardar_socio():
     cedula = txt_cedula.text().strip()
     nombre = txt_nombre.text().strip()
     direccion = txt_direccion.toPlainText().strip()
+    celular = txt_celular.text().strip()
+
+
 
     if not validar_cedula(cedula):
         return
     if not validar_textos(nombre, "el nombre"):
+        return
+    if not validar_celular(celular):
         return
     if not validar_textos(direccion, "la dirección"):
         return
@@ -88,6 +100,7 @@ def limpiar_formulario():
     txt_cedula.clear()
     txt_nombre.clear()
     txt_direccion.clear()
+    txt_celular.clear()
     combo_tipo_socio.setCurrentIndex(0)
     rb_masculino.setAutoExclusive(False)
     rb_femenino.setAutoExclusive(False)
@@ -106,7 +119,8 @@ btn_guardar.clicked.connect(guardar_socio)
 btn_limpiar.clicked.connect(limpiar_formulario)
 formulario.addRow(QLabel("Cédula: "), txt_cedula)
 formulario.addRow(QLabel("Nombre: "), txt_nombre)
-formulario.addRow(QLabel("Direccion: "), txt_direccion)
+formulario.addRow(QLabel("Dirección: "), txt_direccion)
+formulario.addRow(QLabel("Teléfono: "), txt_celular)
 formulario.addRow(QLabel("Tipo de cuenta: "), combo_tipo_socio)
 fila_genero.addWidget(rb_masculino)
 fila_genero.addWidget(rb_femenino)
